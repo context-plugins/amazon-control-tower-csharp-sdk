@@ -11,6 +11,7 @@ Accessor: `client.LandingZones` · Source: `src/AmazonControlTower/Api/LandingZo
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateLandingZone(CreateLandingZoneOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateLandingZoneOutput`
+- **Result**: `Task<ApiResult<CreateLandingZoneOutput, CreateLandingZoneError>> CreateLandingZoneAsResult(CreateLandingZoneOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateLandingZoneError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -31,6 +32,7 @@ Accessor: `client.LandingZones` · Source: `src/AmazonControlTower/Api/LandingZo
 - **Auth**: `options.Sigv4`
 - **Signature**: `DeleteLandingZone(DeleteLandingZoneOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `DeleteLandingZoneOutput`
+- **Result**: `Task<ApiResult<DeleteLandingZoneOutput, DeleteLandingZoneError>> DeleteLandingZoneAsResult(DeleteLandingZoneOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteLandingZoneError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -52,6 +54,7 @@ Accessor: `client.LandingZones` · Source: `src/AmazonControlTower/Api/LandingZo
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetLandingZone(GetLandingZoneRequest1 request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetLandingZoneOutput`
+- **Result**: `Task<ApiResult<GetLandingZoneOutput, GetLandingZoneError>> GetLandingZoneAsResult(GetLandingZoneRequest1 request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetLandingZoneError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -72,6 +75,7 @@ Accessor: `client.LandingZones` · Source: `src/AmazonControlTower/Api/LandingZo
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetLandingZoneOperation(GetLandingZoneOperationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetLandingZoneOperationOutput`
+- **Result**: `Task<ApiResult<GetLandingZoneOperationOutput, GetLandingZoneOperationError>> GetLandingZoneOperationAsResult(GetLandingZoneOperationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetLandingZoneOperationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -92,6 +96,7 @@ Accessor: `client.LandingZones` · Source: `src/AmazonControlTower/Api/LandingZo
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListLandingZoneOperations(ListLandingZoneOperationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListLandingZoneOperationsOutput`
+- **Result**: `Task<ApiResult<ListLandingZoneOperationsOutput, ListLandingZoneOperationsError>> ListLandingZoneOperationsAsResult(ListLandingZoneOperationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListLandingZoneOperationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -111,6 +116,7 @@ Accessor: `client.LandingZones` · Source: `src/AmazonControlTower/Api/LandingZo
 - **Auth**: `options.Sigv4`
 - **Signature**: `ListLandingZones(ListLandingZonesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ListLandingZonesOutput`
+- **Result**: `Task<ApiResult<ListLandingZonesOutput, ListLandingZonesError>> ListLandingZonesAsResult(ListLandingZonesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListLandingZonesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -130,6 +136,7 @@ Accessor: `client.LandingZones` · Source: `src/AmazonControlTower/Api/LandingZo
 - **Auth**: `options.Sigv4`
 - **Signature**: `ResetLandingZone(ResetLandingZoneOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ResetLandingZoneOutput`
+- **Result**: `Task<ApiResult<ResetLandingZoneOutput, ResetLandingZoneError>> ResetLandingZoneAsResult(ResetLandingZoneOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ResetLandingZoneError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -151,6 +158,7 @@ Accessor: `client.LandingZones` · Source: `src/AmazonControlTower/Api/LandingZo
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpdateLandingZone(UpdateLandingZoneOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `UpdateLandingZoneOutput`
+- **Result**: `Task<ApiResult<UpdateLandingZoneOutput, UpdateLandingZoneError>> UpdateLandingZoneAsResult(UpdateLandingZoneOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateLandingZoneError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetConflictException([NotNullWhen(true)] out ConflictException? value)` [409] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

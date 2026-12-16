@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -49,6 +49,30 @@ catch (ApiException<DisableBaselineError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Baselines.DisableBaselineAsResult(new DisableBaselineOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DisableBaselineOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -67,6 +91,8 @@ catch (ApiException<DisableBaselineError> ex)
 **OnSuccess**: <code>[DisableBaselineOutput](src/AmazonControlTower/Models/DisableBaselineOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonControlTower/Core/Exceptions/ApiException.cs)&lt;[DisableBaselineError](src/AmazonControlTower/Errors/DisableBaselineError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DisableBaselineOutput, DisableBaselineError&gt;&gt; DisableBaselineAsResult(DisableBaselineOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -115,6 +141,30 @@ catch (ApiException<EnableBaselineError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Baselines.EnableBaselineAsResult(new EnableBaselineOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type EnableBaselineOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -133,6 +183,8 @@ catch (ApiException<EnableBaselineError> ex)
 **OnSuccess**: <code>[EnableBaselineOutput](src/AmazonControlTower/Models/EnableBaselineOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonControlTower/Core/Exceptions/ApiException.cs)&lt;[EnableBaselineError](src/AmazonControlTower/Errors/EnableBaselineError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;EnableBaselineOutput, EnableBaselineError&gt;&gt; EnableBaselineAsResult(EnableBaselineOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -181,6 +233,30 @@ catch (ApiException<GetBaselineError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Baselines.GetBaselineAsResult(new GetBaselineRequest1());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetBaselineOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -199,6 +275,8 @@ catch (ApiException<GetBaselineError> ex)
 **OnSuccess**: <code>[GetBaselineOutput](src/AmazonControlTower/Models/GetBaselineOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonControlTower/Core/Exceptions/ApiException.cs)&lt;[GetBaselineError](src/AmazonControlTower/Errors/GetBaselineError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetBaselineOutput, GetBaselineError&gt;&gt; GetBaselineAsResult(GetBaselineRequest1 request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -247,6 +325,30 @@ catch (ApiException<GetBaselineOperationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Baselines.GetBaselineOperationAsResult(new GetBaselineOperationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetBaselineOperationOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -265,6 +367,8 @@ catch (ApiException<GetBaselineOperationError> ex)
 **OnSuccess**: <code>[GetBaselineOperationOutput](src/AmazonControlTower/Models/GetBaselineOperationOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonControlTower/Core/Exceptions/ApiException.cs)&lt;[GetBaselineOperationError](src/AmazonControlTower/Errors/GetBaselineOperationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetBaselineOperationOutput, GetBaselineOperationError&gt;&gt; GetBaselineOperationAsResult(GetBaselineOperationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -313,6 +417,30 @@ catch (ApiException<GetEnabledBaselineError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Baselines.GetEnabledBaselineAsResult(new GetEnabledBaselineOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetEnabledBaselineOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -331,6 +459,8 @@ catch (ApiException<GetEnabledBaselineError> ex)
 **OnSuccess**: <code>[GetEnabledBaselineOutput](src/AmazonControlTower/Models/GetEnabledBaselineOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonControlTower/Core/Exceptions/ApiException.cs)&lt;[GetEnabledBaselineError](src/AmazonControlTower/Errors/GetEnabledBaselineError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetEnabledBaselineOutput, GetEnabledBaselineError&gt;&gt; GetEnabledBaselineAsResult(GetEnabledBaselineOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -379,6 +509,30 @@ catch (ApiException<ListBaselinesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Baselines.ListBaselinesAsResult(new ListBaselinesOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListBaselinesOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -397,6 +551,8 @@ catch (ApiException<ListBaselinesError> ex)
 **OnSuccess**: <code>[ListBaselinesOutput](src/AmazonControlTower/Models/ListBaselinesOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonControlTower/Core/Exceptions/ApiException.cs)&lt;[ListBaselinesError](src/AmazonControlTower/Errors/ListBaselinesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListBaselinesOutput, ListBaselinesError&gt;&gt; ListBaselinesAsResult(ListBaselinesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -445,6 +601,30 @@ catch (ApiException<ListEnabledBaselinesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Baselines.ListEnabledBaselinesAsResult(new ListEnabledBaselinesOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListEnabledBaselinesOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -463,6 +643,8 @@ catch (ApiException<ListEnabledBaselinesError> ex)
 **OnSuccess**: <code>[ListEnabledBaselinesOutput](src/AmazonControlTower/Models/ListEnabledBaselinesOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonControlTower/Core/Exceptions/ApiException.cs)&lt;[ListEnabledBaselinesError](src/AmazonControlTower/Errors/ListEnabledBaselinesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListEnabledBaselinesOutput, ListEnabledBaselinesError&gt;&gt; ListEnabledBaselinesAsResult(ListEnabledBaselinesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -511,6 +693,30 @@ catch (ApiException<ResetEnabledBaselineError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Baselines.ResetEnabledBaselineAsResult(new ResetEnabledBaselineOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ResetEnabledBaselineOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -529,6 +735,8 @@ catch (ApiException<ResetEnabledBaselineError> ex)
 **OnSuccess**: <code>[ResetEnabledBaselineOutput](src/AmazonControlTower/Models/ResetEnabledBaselineOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonControlTower/Core/Exceptions/ApiException.cs)&lt;[ResetEnabledBaselineError](src/AmazonControlTower/Errors/ResetEnabledBaselineError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ResetEnabledBaselineOutput, ResetEnabledBaselineError&gt;&gt; ResetEnabledBaselineAsResult(ResetEnabledBaselineOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -577,6 +785,30 @@ catch (ApiException<UpdateEnabledBaselineError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Baselines.UpdateEnabledBaselineAsResult(new UpdateEnabledBaselineOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateEnabledBaselineOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -595,6 +827,8 @@ catch (ApiException<UpdateEnabledBaselineError> ex)
 **OnSuccess**: <code>[UpdateEnabledBaselineOutput](src/AmazonControlTower/Models/UpdateEnabledBaselineOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonControlTower/Core/Exceptions/ApiException.cs)&lt;[UpdateEnabledBaselineError](src/AmazonControlTower/Errors/UpdateEnabledBaselineError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateEnabledBaselineOutput, UpdateEnabledBaselineError&gt;&gt; UpdateEnabledBaselineAsResult(UpdateEnabledBaselineOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -647,6 +881,30 @@ catch (ApiException<DisableControlError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Controls.DisableControlAsResult(new DisableControlOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DisableControlOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -665,6 +923,8 @@ catch (ApiException<DisableControlError> ex)
 **OnSuccess**: <code>[DisableControlOutput](src/AmazonControlTower/Models/DisableControlOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonControlTower/Core/Exceptions/ApiException.cs)&lt;[DisableControlError](src/AmazonControlTower/Errors/DisableControlError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DisableControlOutput, DisableControlError&gt;&gt; DisableControlAsResult(DisableControlOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -713,6 +973,30 @@ catch (ApiException<EnableControlError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Controls.EnableControlAsResult(new EnableControlOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type EnableControlOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -731,6 +1015,8 @@ catch (ApiException<EnableControlError> ex)
 **OnSuccess**: <code>[EnableControlOutput](src/AmazonControlTower/Models/EnableControlOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonControlTower/Core/Exceptions/ApiException.cs)&lt;[EnableControlError](src/AmazonControlTower/Errors/EnableControlError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;EnableControlOutput, EnableControlError&gt;&gt; EnableControlAsResult(EnableControlOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -779,6 +1065,30 @@ catch (ApiException<GetControlOperationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Controls.GetControlOperationAsResult(new GetControlOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetControlOperationOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -797,6 +1107,8 @@ catch (ApiException<GetControlOperationError> ex)
 **OnSuccess**: <code>[GetControlOperationOutput](src/AmazonControlTower/Models/GetControlOperationOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonControlTower/Core/Exceptions/ApiException.cs)&lt;[GetControlOperationError](src/AmazonControlTower/Errors/GetControlOperationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetControlOperationOutput, GetControlOperationError&gt;&gt; GetControlOperationAsResult(GetControlOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -845,6 +1157,30 @@ catch (ApiException<GetEnabledControlError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Controls.GetEnabledControlAsResult(new GetEnabledControlOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetEnabledControlOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -863,6 +1199,8 @@ catch (ApiException<GetEnabledControlError> ex)
 **OnSuccess**: <code>[GetEnabledControlOutput](src/AmazonControlTower/Models/GetEnabledControlOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonControlTower/Core/Exceptions/ApiException.cs)&lt;[GetEnabledControlError](src/AmazonControlTower/Errors/GetEnabledControlError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetEnabledControlOutput, GetEnabledControlError&gt;&gt; GetEnabledControlAsResult(GetEnabledControlOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -911,6 +1249,30 @@ catch (ApiException<ListControlOperationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Controls.ListControlOperationsAsResult(new ListControlOperationsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListControlOperationsOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -929,6 +1291,8 @@ catch (ApiException<ListControlOperationsError> ex)
 **OnSuccess**: <code>[ListControlOperationsOutput](src/AmazonControlTower/Models/ListControlOperationsOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonControlTower/Core/Exceptions/ApiException.cs)&lt;[ListControlOperationsError](src/AmazonControlTower/Errors/ListControlOperationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListControlOperationsOutput, ListControlOperationsError&gt;&gt; ListControlOperationsAsResult(ListControlOperationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -977,6 +1341,30 @@ catch (ApiException<ListEnabledControlsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Controls.ListEnabledControlsAsResult(new ListEnabledControlsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListEnabledControlsOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -995,6 +1383,8 @@ catch (ApiException<ListEnabledControlsError> ex)
 **OnSuccess**: <code>[ListEnabledControlsOutput](src/AmazonControlTower/Models/ListEnabledControlsOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonControlTower/Core/Exceptions/ApiException.cs)&lt;[ListEnabledControlsError](src/AmazonControlTower/Errors/ListEnabledControlsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListEnabledControlsOutput, ListEnabledControlsError&gt;&gt; ListEnabledControlsAsResult(ListEnabledControlsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1043,6 +1433,30 @@ catch (ApiException<ResetEnabledControlError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Controls.ResetEnabledControlAsResult(new ResetEnabledControlOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ResetEnabledControlOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1061,6 +1475,8 @@ catch (ApiException<ResetEnabledControlError> ex)
 **OnSuccess**: <code>[ResetEnabledControlOutput](src/AmazonControlTower/Models/ResetEnabledControlOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonControlTower/Core/Exceptions/ApiException.cs)&lt;[ResetEnabledControlError](src/AmazonControlTower/Errors/ResetEnabledControlError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ResetEnabledControlOutput, ResetEnabledControlError&gt;&gt; ResetEnabledControlAsResult(ResetEnabledControlOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1109,6 +1525,30 @@ catch (ApiException<UpdateEnabledControlError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Controls.UpdateEnabledControlAsResult(new UpdateEnabledControlOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateEnabledControlOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1127,6 +1567,8 @@ catch (ApiException<UpdateEnabledControlError> ex)
 **OnSuccess**: <code>[UpdateEnabledControlOutput](src/AmazonControlTower/Models/UpdateEnabledControlOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonControlTower/Core/Exceptions/ApiException.cs)&lt;[UpdateEnabledControlError](src/AmazonControlTower/Errors/UpdateEnabledControlError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateEnabledControlOutput, UpdateEnabledControlError&gt;&gt; UpdateEnabledControlAsResult(UpdateEnabledControlOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1179,6 +1621,30 @@ catch (ApiException<CreateLandingZoneError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LandingZones.CreateLandingZoneAsResult(new CreateLandingZoneOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateLandingZoneOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1197,6 +1663,8 @@ catch (ApiException<CreateLandingZoneError> ex)
 **OnSuccess**: <code>[CreateLandingZoneOutput](src/AmazonControlTower/Models/CreateLandingZoneOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonControlTower/Core/Exceptions/ApiException.cs)&lt;[CreateLandingZoneError](src/AmazonControlTower/Errors/CreateLandingZoneError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateLandingZoneOutput, CreateLandingZoneError&gt;&gt; CreateLandingZoneAsResult(CreateLandingZoneOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1245,6 +1713,30 @@ catch (ApiException<DeleteLandingZoneError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LandingZones.DeleteLandingZoneAsResult(new DeleteLandingZoneOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteLandingZoneOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1263,6 +1755,8 @@ catch (ApiException<DeleteLandingZoneError> ex)
 **OnSuccess**: <code>[DeleteLandingZoneOutput](src/AmazonControlTower/Models/DeleteLandingZoneOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonControlTower/Core/Exceptions/ApiException.cs)&lt;[DeleteLandingZoneError](src/AmazonControlTower/Errors/DeleteLandingZoneError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteLandingZoneOutput, DeleteLandingZoneError&gt;&gt; DeleteLandingZoneAsResult(DeleteLandingZoneOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1311,6 +1805,30 @@ catch (ApiException<GetLandingZoneError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LandingZones.GetLandingZoneAsResult(new GetLandingZoneRequest1());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetLandingZoneOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1329,6 +1847,8 @@ catch (ApiException<GetLandingZoneError> ex)
 **OnSuccess**: <code>[GetLandingZoneOutput](src/AmazonControlTower/Models/GetLandingZoneOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonControlTower/Core/Exceptions/ApiException.cs)&lt;[GetLandingZoneError](src/AmazonControlTower/Errors/GetLandingZoneError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetLandingZoneOutput, GetLandingZoneError&gt;&gt; GetLandingZoneAsResult(GetLandingZoneRequest1 request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1377,6 +1897,30 @@ catch (ApiException<GetLandingZoneOperationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LandingZones.GetLandingZoneOperationAsResult(new GetLandingZoneOperationOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetLandingZoneOperationOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1395,6 +1939,8 @@ catch (ApiException<GetLandingZoneOperationError> ex)
 **OnSuccess**: <code>[GetLandingZoneOperationOutput](src/AmazonControlTower/Models/GetLandingZoneOperationOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonControlTower/Core/Exceptions/ApiException.cs)&lt;[GetLandingZoneOperationError](src/AmazonControlTower/Errors/GetLandingZoneOperationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetLandingZoneOperationOutput, GetLandingZoneOperationError&gt;&gt; GetLandingZoneOperationAsResult(GetLandingZoneOperationOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1443,6 +1989,31 @@ catch (ApiException<ListLandingZoneOperationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LandingZones.ListLandingZoneOperationsAsResult(
+    new ListLandingZoneOperationsOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListLandingZoneOperationsOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1461,6 +2032,8 @@ catch (ApiException<ListLandingZoneOperationsError> ex)
 **OnSuccess**: <code>[ListLandingZoneOperationsOutput](src/AmazonControlTower/Models/ListLandingZoneOperationsOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonControlTower/Core/Exceptions/ApiException.cs)&lt;[ListLandingZoneOperationsError](src/AmazonControlTower/Errors/ListLandingZoneOperationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListLandingZoneOperationsOutput, ListLandingZoneOperationsError&gt;&gt; ListLandingZoneOperationsAsResult(ListLandingZoneOperationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1509,6 +2082,30 @@ catch (ApiException<ListLandingZonesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LandingZones.ListLandingZonesAsResult(new ListLandingZonesOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListLandingZonesOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1527,6 +2124,8 @@ catch (ApiException<ListLandingZonesError> ex)
 **OnSuccess**: <code>[ListLandingZonesOutput](src/AmazonControlTower/Models/ListLandingZonesOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonControlTower/Core/Exceptions/ApiException.cs)&lt;[ListLandingZonesError](src/AmazonControlTower/Errors/ListLandingZonesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListLandingZonesOutput, ListLandingZonesError&gt;&gt; ListLandingZonesAsResult(ListLandingZonesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1575,6 +2174,30 @@ catch (ApiException<ResetLandingZoneError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LandingZones.ResetLandingZoneAsResult(new ResetLandingZoneOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ResetLandingZoneOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1593,6 +2216,8 @@ catch (ApiException<ResetLandingZoneError> ex)
 **OnSuccess**: <code>[ResetLandingZoneOutput](src/AmazonControlTower/Models/ResetLandingZoneOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonControlTower/Core/Exceptions/ApiException.cs)&lt;[ResetLandingZoneError](src/AmazonControlTower/Errors/ResetLandingZoneError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ResetLandingZoneOutput, ResetLandingZoneError&gt;&gt; ResetLandingZoneAsResult(ResetLandingZoneOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1641,6 +2266,30 @@ catch (ApiException<UpdateLandingZoneError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LandingZones.UpdateLandingZoneAsResult(new UpdateLandingZoneOperationRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateLandingZoneOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1659,6 +2308,8 @@ catch (ApiException<UpdateLandingZoneError> ex)
 **OnSuccess**: <code>[UpdateLandingZoneOutput](src/AmazonControlTower/Models/UpdateLandingZoneOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonControlTower/Core/Exceptions/ApiException.cs)&lt;[UpdateLandingZoneError](src/AmazonControlTower/Errors/UpdateLandingZoneError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateLandingZoneOutput, UpdateLandingZoneError&gt;&gt; UpdateLandingZoneAsResult(UpdateLandingZoneOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1714,6 +2365,33 @@ catch (ApiException<ListTagsForResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.ListTagsForResourceAsResult(new ListTagsForResourceRequest
+{
+    ResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTagsForResourceOutput
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1732,6 +2410,8 @@ catch (ApiException<ListTagsForResourceError> ex)
 **OnSuccess**: <code>[ListTagsForResourceOutput](src/AmazonControlTower/Models/ListTagsForResourceOutput.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonControlTower/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceError](src/AmazonControlTower/Errors/ListTagsForResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTagsForResourceOutput, ListTagsForResourceError&gt;&gt; ListTagsForResourceAsResult(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1780,6 +2460,30 @@ catch (ApiException<TagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.TagResourceAsResult(new TagResourceRequest { ResourceArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1798,6 +2502,8 @@ catch (ApiException<TagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonControlTower/Core/Exceptions/ApiException.cs)&lt;[TagResourceError](src/AmazonControlTower/Errors/TagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, TagResourceError&gt;&gt; TagResourceAsResult(TagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1850,6 +2556,34 @@ catch (ApiException<UntagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.UntagResourceAsResult(new UntagResourceRequest
+{
+    ResourceArn = "some example string",
+    TagKeys = ["some example string"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1868,6 +2602,8 @@ catch (ApiException<UntagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonControlTower/Core/Exceptions/ApiException.cs)&lt;[UntagResourceError](src/AmazonControlTower/Errors/UntagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UntagResourceError&gt;&gt; UntagResourceAsResult(UntagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
